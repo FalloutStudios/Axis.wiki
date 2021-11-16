@@ -35,3 +35,19 @@ Ignored scripts can be beneficial for loaded scripts if necessary, but they will
 ```
 _ignored.js
 ```
+
+## Invalid name
+
+The name of a module can only contain alphabetic characters and therefore not numerals.
+
+### Examples of invalid name
+
+```
+example1.js
+```
+
+or
+
+```
+example (2).js
+```
