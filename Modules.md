@@ -159,7 +159,47 @@ module.exports = new Create();
 
 ## Module methods
 
-|     methods    | required |     arguments    |  return |                                        description                                        |
-|:--------------:|:--------:|:----------------:|:-------:|:-----------------------------------------------------------------------------------------:|
-|  async start() |   true   | `Client<Object>` | boolean | This will be executed when loading the module. Return `true` if it's successfully loaded. |
-| async loaded() |   false  | `Client<Object>` |   void  | This will be executed after all modules are loaded.                                       |
+|     methods    | required |     arguments    |       return       |                                        description                                        |
+|:--------------:|:--------:|:----------------:|:------------------:|:-----------------------------------------------------------------------------------------:|
+|  async start() |   true   | `Client<Object>` | `Promise<boolean>` | This will be executed when loading the module. Return `true` if it's successfully loaded. |
+| async loaded() |   false  | `Client<Object>` |   `Promise<void>`  | This will be executed after all modules are loaded.                                       |
+
+### async start()
+
+Example usage of `async start()`:
+
+```js
+class Create {
+    constructor() {
+        this.versions = ['1.4.3'];
+    }
+
+    async start(Client) {
+        return true; // Return true if module was loaded
+    }
+}
+
+module.exports = new Create();
+```
+
+### async loaded()
+
+Example usage of `async loaded()`:
+
+```js
+class Create {
+    constructor() {
+        this.versions = ['1.4.3'];
+    }
+
+    async start(Client) {
+        return true; // Return true if module was loaded
+    }
+
+    async loaded(Client) {
+        console.log('A module was loaded!');
+    }
+}
+
+module.exports = new Create();
+```
