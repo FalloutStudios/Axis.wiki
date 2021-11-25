@@ -156,3 +156,10 @@ class Create {
 
 module.exports = new Create();
 ```
+
+## Module methods
+
+|     methods    | required |     arguments    |  return |                                        description                                        |
+|:--------------:|:--------:|:----------------:|:-------:|:-----------------------------------------------------------------------------------------:|
+|  async start() |   true   | `Client<Object>` | boolean | This will be executed when loading the module. Return `true` if it's successfully loaded. |
+| async loaded() |   false  | `Client<Object>` |   void  | This will be executed after all modules are loaded.                                       |
