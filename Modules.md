@@ -80,7 +80,7 @@ module.exports = new Create();
 |  property | required |    type    |                              description                             |
 |:---------:|:--------:|:----------:|:--------------------------------------------------------------------:|
 | .versions |   true   | `Object[]` | List of supported versions.                                          |
-| .commands |   false  | `object[]` | The following is a list of commands that should be added to the bot. |
+| .commands |   false  | `Object[]` | The following is a list of commands that should be added to the bot. |
 
 ### this.versions
 
