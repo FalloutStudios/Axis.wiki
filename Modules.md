@@ -74,3 +74,85 @@ class Create {
 
 module.exports = new Create();
 ```
+
+## Module Properties
+
+|  property | required |    type    |                              description                             |
+|:---------:|:--------:|:----------:|:--------------------------------------------------------------------:|
+| .versions |   true   | `Object[]` | List of supported versions.                                          |
+| .commands |   false  | `object[]` | The following is a list of commands that should be added to the bot. |
+
+### this.versions
+
+`this.versions` is the list of supported Axis versions. Axis will not load modules with unsupported versions.
+
+Example usage of `this.versions`:
+
+```js
+const Fs = require('fs');
+
+let axisVersion = 'Unknown';
+
+class Create {
+    constructor() {
+        // Assign supported versions
+        this.versions = ['1.4.1','1.4.2','1.4.3'];
+    }
+
+    async start(Client) {
+        // Get current version from config
+        axisVersion = Client.AxisUtility.getConfig().version;
+        
+        // Use external scripts to perform actions for different versions
+        const FindScript = Fs.readdirSync("../modules/yourModuleFolder/").find(file => file === `module.${axisVersion}.js` );
+        if(FindScript) { const Module = require(`module.${axisVersion}.js`); } 
+
+        console.log('Starting...');
+        return FindScript ? Module.execute() : false;
+    }
+
+    async loaded(Client) {
+        console.log(`Loaded! you're running Axis v${axisVersion}`);
+    }
+}
+
+module.exports = new Create();
+```
+
+### this.commands
+
+`this.commands` is an array of command objects that will be registered to bot. This can be MessageCommands or InteractionCommands(SlashCommands).
+
+Making commands with command builder:
+
+```js
+const MessageCommandBuilder = require('../scripts/messageCommandBuilder');
+const InteractionCommandBuilder = require('../scripts/interactionBuilder');
+
+class Create {
+    constructor() {
+        this.versions = ['1.4.3'];
+        this.commands = [
+            // Make Message command
+            new MessageCommandBuilder()
+                .setName('command')
+                .setDescription('Optional command description')
+                .setExecute((args, message, Client) => message.reply(`Test command!`)),
+
+            // Make slash command
+            new InteractionCommandBuilder()
+                .setCommand(SlashCommandBuilder => SlashCommandBuilder
+                    .setName('command')
+                    .setDescription('Required command description')
+                )
+                .setExecute((interaction, Client) => interaction.reply(`Test Command`))
+        ]
+    }
+
+    async start(Client) {
+        return true;
+    }
+}
+
+module.exports = new Create();
+```
