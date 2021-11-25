@@ -53,3 +53,24 @@ example (2).js
 ```
 
 # Writing script modules
+
+Simple example of module for `1.4.3`
+
+```js
+
+class Create {
+    constructor() {
+        this.versions = ['1.4.3'];
+    }
+
+    async start(Client) {
+        console.log('Starting...');
+    }
+
+    async loaded(Client) {
+        console.log('Loaded!');
+    }
+}
+
+module.exports = new Create();
+```
