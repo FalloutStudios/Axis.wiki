@@ -54,20 +54,20 @@ example (2).js
 
 # Writing script modules
 
-Simple example of module for `1.4.3`
+Simple example of module for `1.5.0`
 
 ```js
 
 class Create {
     constructor() {
-        this.versions = ['1.4.3'];
+        this.versions = ['1.5.0'];
     }
 
-    async start(Client) {
+    onStart(Client) {
         console.log('Starting...');
     }
 
-    async loaded(Client) {
+    onLoad(Client) {
         console.log('Loaded!');
     }
 }
@@ -96,10 +96,11 @@ let axisVersion = 'Unknown';
 class Create {
     constructor() {
         // Assign supported versions
-        this.versions = ['1.4.1','1.4.2','1.4.3'];
+        this.versions = ['1.4.1','1.4.2','1.4.3','1.5.0'];
     }
-
-    async start(Client) {
+    
+    // 1.5.x
+    onStart(Client) {
         // Get current version from config
         axisVersion = Client.AxisUtility.getConfig().version;
         
@@ -111,8 +112,17 @@ class Create {
         return FindScript ? Module.execute() : false;
     }
 
-    async loaded(Client) {
+    onLoad(Client) {
         console.log(`Loaded! you're running Axis v${axisVersion}`);
+    }
+
+    // 1.4.x
+    start(Client) {
+        return this.onStart(Client);
+    }
+
+    loaded(Client) {
+        return this.onLoad(Client);
     }
 }
 
@@ -123,15 +133,14 @@ module.exports = new Create();
 
 `this.commands` is an array of command objects that will be registered to bot. This can be MessageCommands or InteractionCommands(SlashCommands).
 
-Making commands with command builder:
+Making commands with command builders:
 
 ```js
-const MessageCommandBuilder = require('../scripts/messageCommandBuilder');
-const InteractionCommandBuilder = require('../scripts/interactionBuilder');
+const { MessageCommandBuilder, InteractionCommandBuilder } = require('../scripts/builders');
 
 class Create {
     constructor() {
-        this.versions = ['1.4.3'];
+        this.versions = ['1.5.0'];
         this.commands = [
             // Make Message command
             new MessageCommandBuilder()
@@ -149,7 +158,7 @@ class Create {
         ]
     }
 
-    async start(Client) {
+    onStart(Client) {
         return true;
     }
 }
@@ -161,20 +170,20 @@ module.exports = new Create();
 
 |     methods    | required |     arguments    |       return       |                                        description                                        |
 |:--------------:|:--------:|:----------------:|:------------------:|:-----------------------------------------------------------------------------------------:|
-|  async start() |   true   | `Client<Object>` | `Promise<boolean>` | This will be executed when loading the module. Return `true` if it's successfully loaded. |
-| async loaded() |   false  | `Client<Object>` |   `Promise<void>`  | This will be executed after all modules are loaded.                                       |
+|  onStart() |   true   | `Client<Object>` | `boolean` | This will be executed when loading the module. Return `true` if it's successfully loaded. `This can be async.` |
+| onLoad() |   false  | `Client<Object>` |   `void`  | This will be executed after all modules are loaded. `This can be async.` |
 
-### async start()
+### start()
 
-Example usage of `async start()`:
+Example usage of `onStart()`:
 
 ```js
 class Create {
     constructor() {
-        this.versions = ['1.4.3'];
+        this.versions = ['1.5.0'];
     }
 
-    async start(Client) {
+    onStart(Client) {
         return true; // Return true if module was loaded
     }
 }
@@ -182,21 +191,21 @@ class Create {
 module.exports = new Create();
 ```
 
-### async loaded()
+### onLoad()
 
-Example usage of `async loaded()`:
+Example usage of `.onLoad()`:
 
 ```js
 class Create {
     constructor() {
-        this.versions = ['1.4.3'];
+        this.versions = ['1.5.0'];
     }
 
-    async start(Client) {
+    onStart(Client) {
         return true; // Return true if module was loaded
     }
 
-    async loaded(Client) {
+    onLoad(Client) {
         console.log('A module was loaded!');
     }
 }
