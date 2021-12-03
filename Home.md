@@ -11,21 +11,16 @@ Axis is just a Discord bot which simply loads custom scripts and it can be confi
 ## Prerequisites
 
 1. Node.js `^16.6.0`
-2. NPM
+2. npm
 
 ## Installation
 
 Download a most recent release from the releases page, next extract the Axis folder, open your terminal or command prompt, and type:
 
 ```
-npm i
+npm install
 ```
 
-or
-
-```
-npm i
-```
 To get your bot token, go to [Discord Developers Page](https://discord.com/developers/) and look for your bot icon. If you don't have a bot yet, you can find a tutorial on creating a discord bot account at [Bot Application Guide](https://docs.discord.red/en/stable/bot_application_guide.html).
 
 Go to the `Bot` tab 
