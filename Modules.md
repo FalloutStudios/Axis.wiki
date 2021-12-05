@@ -173,7 +173,7 @@ module.exports = new Create();
 |  onStart() |   true   | `Client<Object>` | `boolean` | This will be executed when loading the module. Return `true` if it's successfully loaded. `This can be async.` |
 | onLoad() |   false  | `Client<Object>` |   `void`  | This will be executed after all modules are loaded. `This can be async.` |
 
-### start()
+### onSart()
 
 Example usage of `onStart()`:
 
