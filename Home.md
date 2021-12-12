@@ -6,7 +6,7 @@
 
 ## About
 
-Axis is just a Discord bot which simply loads custom scripts and it can be configured via YAML type configurations, similar to just how Minecraft servers were configured.
+Axis is just a Discord bot which simply loads custom scripts run.
 
 ## Prerequisites
 
