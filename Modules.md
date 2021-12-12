@@ -54,13 +54,13 @@ example (2).js
 
 # Writing script modules
 
-Simple example of module for `1.5.0`
+Simple example of module for `^1.5.0`
 
 ```js
 
 class Create {
     constructor() {
-        this.versions = ['1.5.0'];
+        this.versions = ['1.5.1'];
     }
 
     onStart(Client) {
@@ -96,7 +96,7 @@ let axisVersion = 'Unknown';
 class Create {
     constructor() {
         // Assign supported versions
-        this.versions = ['1.4.1','1.4.2','1.4.3','1.5.0'];
+        this.versions = ['1.4.1','1.4.2','1.4.3','1.5.0','1.5.1'];
     }
     
     // 1.5.x
@@ -140,7 +140,7 @@ const { MessageCommandBuilder, InteractionCommandBuilder } = require('../scripts
 
 class Create {
     constructor() {
-        this.versions = ['1.5.0'];
+        this.versions = ['1.5.1'];
         this.commands = [
             // Make Message command
             new MessageCommandBuilder()
@@ -180,7 +180,7 @@ Example usage of `onStart()`:
 ```js
 class Create {
     constructor() {
-        this.versions = ['1.5.0'];
+        this.versions = ['1.5.1'];
     }
 
     onStart(Client) {
@@ -198,7 +198,7 @@ Example usage of `.onLoad()`:
 ```js
 class Create {
     constructor() {
-        this.versions = ['1.5.0'];
+        this.versions = ['1.5.1'];
     }
 
     onStart(Client) {
