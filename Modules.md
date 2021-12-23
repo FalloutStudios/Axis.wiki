@@ -65,6 +65,7 @@ class Create {
 
     onStart(Client) {
         console.log('Starting...');
+        return true;
     }
 
     onLoad(Client) {
@@ -141,6 +142,10 @@ const { MessageCommandBuilder, InteractionCommandBuilder } = require('../scripts
 class Create {
     constructor() {
         this.versions = ['1.5.1'];
+    }
+
+    onStart(Client) {
+        return true;
         this.commands = [
             // Make Message command
             new MessageCommandBuilder()
@@ -156,10 +161,6 @@ class Create {
                 )
                 .setExecute((interaction, Client) => interaction.reply(`Test Command`))
         ]
-    }
-
-    onStart(Client) {
-        return true;
     }
 }
 
@@ -184,7 +185,7 @@ class Create {
     }
 
     onStart(Client) {
-        return true; // Return true if module was loaded
+        return true; // Return true if module has started
     }
 }
 
