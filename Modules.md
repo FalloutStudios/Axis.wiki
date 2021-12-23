@@ -104,10 +104,12 @@ class Create {
     onStart(Client) {
         // Get current version from config
         axisVersion = Client.AxisUtility.getConfig().version;
+
+        let Module = null;
         
         // Use external scripts to perform actions for different versions
         const FindScript = Fs.readdirSync("../modules/yourModuleFolder/").find(file => file === `module.${axisVersion}.js` );
-        if(FindScript) { const Module = require(`module.${axisVersion}.js`); } 
+        if(FindScript) { Module = require(`module.${axisVersion}.js`); } 
 
         console.log('Starting...');
         return FindScript ? Module.execute() : false;
