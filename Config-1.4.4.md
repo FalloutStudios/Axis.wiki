@@ -1,4 +1,3 @@
-## 1.4.4 Config
 ### `token`
 
 Tokens are used inside bot code to send commands back and forth to the API.
