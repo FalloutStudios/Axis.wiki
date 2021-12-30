@@ -303,6 +303,10 @@ processErrors:
   processUnhandledException: false
 ```
 
+
+***
+
+
 ### `inviteFormat`
 
 Bot invite URL format
@@ -313,6 +317,10 @@ Bot invite URL format
 inviteFormat: 'https://discord.com/oauth2/authorize?client_id=%id%&permissions=8&scope=bot%20applications.commands'
 ```
 
+
+***
+
+
 ### `language`
 
 Default language file path.
@@ -322,6 +330,10 @@ Default language file path.
 ```yml
 language: './config/language.yml'
 ```
+
+
+***
+
 
 ### `version`
 
