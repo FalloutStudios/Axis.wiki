@@ -89,11 +89,11 @@ permissions:
     enabled: true
 ```
 
-#### `permissions`
+##### `permissions`
 
-Modify permissions for `adminCommands` and `moderatorCommands`
+Modify permissions for `admin` and `moderator` commands
 
-##### `admin`
+###### `admin`
 
 Admin commands permissions. view [Discord Permission Flags](https://discord.js.org/#/docs/main/stable/class/Permissions?scrollTo=s-FLAGS) to get the permission flags.
 
@@ -107,7 +107,7 @@ permisions:
       admin: ['ADMINISTRATOR']
 ```
 
-##### `moderator`
+###### `moderator`
 
 Moderator commands permissions. view [Discord Permission Flags](https://discord.js.org/#/docs/main/stable/class/Permissions?scrollTo=s-FLAGS) to get the permission flags.
 
@@ -123,7 +123,7 @@ permisions:
 
 ##### `adminOnlyCommands`
 
-List all commands usable for users with enough permissions.
+List all commands usable for users with admin permissions.
 
 * Type: object[]
 
@@ -136,7 +136,7 @@ permissions:
 
 ##### `moderatorOnlyCommands`
 
-List all commands usable for users with `KICK_MEMBERS`,`BAN_MEMBERS` permissions
+List all commands usable for users with moderator permissions
 
 * Type: object[]
 
@@ -163,9 +163,41 @@ permissions:
     enabled: true
 ```
 
+##### `permissions`
+
+Modify permissions for `admin` and `moderator` commands
+
+###### `admin`
+
+Admin commands permissions. view [Discord Permission Flags](https://discord.js.org/#/docs/main/stable/class/Permissions?scrollTo=s-FLAGS) to get the permission flags.
+
+* Type: object
+
+```yml
+permisions:
+  messageCommands:
+    enabled: true
+    permissions:
+      admin: ['ADMINISTRATOR']
+```
+
+###### `moderator`
+
+Moderator commands permissions. view [Discord Permission Flags](https://discord.js.org/#/docs/main/stable/class/Permissions?scrollTo=s-FLAGS) to get the permission flags.
+
+* Type: object
+
+```yml
+permisions:
+  messageCommands:
+    enabled: true
+    permissions:
+      moderator: ['KICK_MEMBERS', 'BAN_MEMBERS']
+```
+
 ##### `adminOnlyCommands`
 
-List all commands usable for users with `ADMINISTRATOR` permission
+List all commands usable for users with admin permissions.
 
 * Type: object[]
 
@@ -178,7 +210,7 @@ permissions:
 
 ##### `moderatorOnlyCommands`
 
-List all commands usable for users with `KICK_MEMBERS`,`BAN_MEMBERS` permissions
+List all commands usable for users with moderator permissions
 
 * Type: object[]
 
