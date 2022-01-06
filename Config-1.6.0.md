@@ -73,19 +73,17 @@ guildId: ['guildIdHere1', 'guildIdHere2']
 ***
 
 
-### `pemissions`
+### `permissions`
 
-Set permissions to a commands by grouping them.
+Set permissions for commands.
 
 #### `messageCommands`
 
-Permissions for message commands.
+Set permissions for message commands.
 
-##### `enabled`
+#### `enabled`
 
-Toggle message commands permissions
-
-* Type: boolean
+Toggle messageCommands permissions.
 
 ```yml
 permissions:
@@ -93,73 +91,29 @@ permissions:
     enabled: true
 ```
 
-##### `permissions`
+#### `commands`
 
-Modify permissions for `admin` and `moderator` commands
+Set of commands to set permissions for. See permissions list at [Discord Permission Flags](https://discord.js.org/#/docs/main/stable/class/Permissions?scrollTo=s-FLAGS).
 
-###### `admin`
-
-Admin commands permissions. view [Discord Permission Flags](https://discord.js.org/#/docs/main/stable/class/Permissions?scrollTo=s-FLAGS) to get the permission flags.
-
-* Type: object
-
-```yml
-permisions:
-  messageCommands:
-    enabled: true
-    permissions:
-      admin: ['ADMINISTRATOR']
-```
-
-###### `moderator`
-
-Moderator commands permissions. view [Discord Permission Flags](https://discord.js.org/#/docs/main/stable/class/Permissions?scrollTo=s-FLAGS) to get the permission flags.
-
-* Type: object
-
-```yml
-permisions:
-  messageCommands:
-    enabled: true
-    permissions:
-      moderator: ['KICK_MEMBERS', 'BAN_MEMBERS']
-```
-
-##### `adminOnlyCommands`
-
-List all commands usable for users with admin permissions.
-
-* Type: object[]
+* Type: Object[]
 
 ```yml
 permissions:
   messageCommands:
-    enabled: true
-    adminOnlyCommands: ['command1', 'command2']
-```
-
-##### `moderatorOnlyCommands`
-
-List all commands usable for users with moderator permissions
-
-* Type: object[]
-
-```yml
-permissions:
-  messageCommands:
-    enabled: true
-    moderatorOnlyCommands: ['command1', 'command2']
+    commands:
+      - command: 'commandName'
+        permissions: ['MANAGE_GUILD', 'BAN_MEMBERS']
+      - command: 'commandName2'
+        permissions: ['ADMINISTRATOR']
 ```
 
 #### `interactionCommands`
 
-Permissions for interaction commands (slash commands).
+Set permissions for message commands.
 
-##### `enabled`
+#### `enabled`
 
-Toggle interaction commands permissions
-
-* Type: boolean
+Toggle interactionCommands permissions.
 
 ```yml
 permissions:
@@ -167,62 +121,20 @@ permissions:
     enabled: true
 ```
 
-##### `permissions`
+#### `commands`
 
-Modify permissions for `admin` and `moderator` commands
+Set of commands to set permissions for. See permissions list at [Discord Permission Flags](https://discord.js.org/#/docs/main/stable/class/Permissions?scrollTo=s-FLAGS).
 
-###### `admin`
-
-Admin commands permissions. view [Discord Permission Flags](https://discord.js.org/#/docs/main/stable/class/Permissions?scrollTo=s-FLAGS) to get the permission flags.
-
-* Type: object
-
-```yml
-permisions:
-  messageCommands:
-    enabled: true
-    permissions:
-      admin: ['ADMINISTRATOR']
-```
-
-###### `moderator`
-
-Moderator commands permissions. view [Discord Permission Flags](https://discord.js.org/#/docs/main/stable/class/Permissions?scrollTo=s-FLAGS) to get the permission flags.
-
-* Type: object
-
-```yml
-permisions:
-  messageCommands:
-    enabled: true
-    permissions:
-      moderator: ['KICK_MEMBERS', 'BAN_MEMBERS']
-```
-
-##### `adminOnlyCommands`
-
-List all commands usable for users with admin permissions.
-
-* Type: object[]
+* Type: Object[]
 
 ```yml
 permissions:
   interactionCommands:
-    enabled: true
-    adminOnlyCommands: ['command1', 'command2']
-```
-
-##### `moderatorOnlyCommands`
-
-List all commands usable for users with moderator permissions
-
-* Type: object[]
-
-```yml
-permissions:
-  interactionCommands:
-    enabled: true
-    moderatorOnlyCommands: ['command1', 'command2']
+    commands:
+      - command: 'commandName'
+        permissions: ['MANAGE_GUILD', 'BAN_MEMBERS']
+      - command: 'commandName2'
+        permissions: ['ADMINISTRATOR']
 ```
 
 
@@ -269,67 +181,9 @@ blacklistChannels:
   convertToWhitelist: true
 ```
 
-***
-
-
-### `presence`
-
-Set bot activity presence.
-
-#### `enabled`
-
-Toggle presence feature.
-
-* Type: boolean
-
-```yml
-presence:
-  enabled: true
-```
-
-#### `status`
-
-Set bot status
-
-* Type: string
-* Values: `online`, `idle`, `dnd`, `offline`
-
-```yml
-presence:
-  enabled: true
-  status: 'online'
-```
-
-#### `type`
-
-Set status type
-
-* Type: string
-* Values: `PLAYING`, `STREAMING`, `LISTENING`, `WATCHING`
-
-```yml
-presence:
-  enabled: true
-  status: 'online'
-  type: 'PLAYING'
-```
-
-#### `activityName`
-
-Set activity name
-
-* Type: string
-
-```yml
-presence:
-  enabled: true
-  status: 'online'
-  type: 'PLAYING'
-  activityName: 'Minecraft'
-```
-
 
 ***
+
 
 ### `processErrors`
 
