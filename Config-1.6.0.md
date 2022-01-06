@@ -59,10 +59,14 @@ owner: 'YourName'
 
 Set to register interaction commands to a specified guild only.
 
-* Type: string
+* Type: string, Object
 
 ```yml
 guildId: 'guildIdHere'
+```
+
+```yml
+guildId: ['guildIdHere1', 'guildIdHere2']
 ```
 
 
