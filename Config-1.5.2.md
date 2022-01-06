@@ -422,5 +422,5 @@ Compatible bot version **This is not recommended to modify its value**
 * Type: string
 
 ```yml
-value: '1.4.4'
+value: '1.5.2'
 ```
